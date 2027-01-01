@@ -38,6 +38,7 @@ def api_request(key, function, params=None, data=None, base_url='https://api.sho
 
     """
     # Add the API key parameter automatically
+    params = {} if params is None else dict(params)
     params['key'] = key
 
     # Send the request
@@ -57,6 +58,7 @@ def api_request(key, function, params=None, data=None, base_url='https://api.sho
                 data = requests.get(base_url + function, params=params, proxies=proxies)
 
             # Exit out of the loop
+            error = False
             break
         except Exception:
             error = True
